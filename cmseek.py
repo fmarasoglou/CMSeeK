@@ -71,9 +71,7 @@ if args.update:
     cmseek.update()
 
 if args.batch:
-    #print('Batch true')
     cmseek.batch_mode = True
-    print(cmseek.batch_mode)
 
 if args.version:
     print('\n\n')
@@ -91,7 +89,7 @@ if args.strict_cms:
 
 if args.user_agent is not None:
     cua = args.user_agent
-elif args.random_agent is not None:
+elif args.random_agent:
     cua = cmseek.randomua('random')
 else:
     cua = None
