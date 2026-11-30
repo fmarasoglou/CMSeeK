@@ -142,6 +142,10 @@ def main_proc(site,cua):
         cmseek.update_log('detection_param', detection_method)
         cmseek.update_log('cms_id', cms) # update log
         cmseek.statement('Getting CMS info from database') # freaking typo
+        if not hasattr(cmsdb, cms):
+            # a detection table points at an id missing from cmss.py; don't crash the scan
+            cmseek.error('Detection returned unknown CMS id "' + cms + '" (' + detection_method + '), aborting scan')
+            return
         cms_info = getattr(cmsdb, cms)
         
         if cms_info['deeps'] == '1' and not cmseek.light_scan and not cmseek.only_cms:
