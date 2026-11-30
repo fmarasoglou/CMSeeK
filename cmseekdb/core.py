@@ -142,7 +142,7 @@ def main_proc(site,cua):
         cmseek.statement('Getting CMS info from database') # freaking typo
         if not hasattr(cmsdb, cms):
             # a detection table points at an id missing from cmss.py; don't crash the scan.
-            # logged before cms_id on purpose: --skip-scanned would otherwise skip this site forever
+            # checked before cms_id is logged: otherwise --skip-scanned skips this site forever
             cmseek.error('Detection returned unknown CMS id "' + cms + '" (' + detection_method + '), aborting scan')
             return
         cmseek.update_log('detection_param', detection_method)
