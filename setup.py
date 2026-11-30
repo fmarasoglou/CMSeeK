@@ -22,6 +22,7 @@ VERSION = '1.1.3'
 
 # What packages are required for this module to be executed?
 REQUIRED = [
+     'fake-useragent==2.2.0',
      'requests==2.32.3'
 ]
 
